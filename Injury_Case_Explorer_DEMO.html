@@ -70,6 +70,26 @@
 
   #bodySvg.filter-instant .prior2{display:none;}
   #bodySvg.filter-prior .instant{display:none;}
+
+  /* ===== popup ===== */
+  .inset-backdrop{display:flex;visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s linear .25s;position:fixed;inset:0;background:rgba(43,40,38,.45);z-index:200;align-items:center;justify-content:center;padding:20px;}
+  .inset-backdrop.show{visibility:visible;opacity:1;transition:opacity .3s ease;}
+  .inset-backdrop .inset-panel{transform:translateY(14px) scale(.98);transition:transform .25s ease;}
+  .inset-backdrop.show .inset-panel{transform:none;transition:transform .35s cubic-bezier(.22,.8,.3,1);}
+  @media (prefers-reduced-motion:reduce){.inset-backdrop .inset-panel{transform:none;transition:none;}}
+  .inset-panel{background:var(--card);border:1.5px solid #fff;border-radius:16px;padding:24px 26px 20px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 18px 50px rgba(50,42,30,.35);}
+  .inset-close{position:absolute;top:16px;right:18px;background:transparent;border:1.5px solid var(--rule);border-radius:50%;width:32px;height:32px;font-size:1.1rem;line-height:1;cursor:pointer;color:var(--ink);}
+  .inset-close:hover{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .inset-tag{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:500;padding:4px 12px;border-radius:999px;margin:0 40px 6px 0;}
+  .inset-tag::before{content:'';width:9px;height:9px;border-radius:50%;}
+  .inset-tag.instant{background:var(--instant-tint);color:#a8430f;}
+  .inset-tag.prior2{background:var(--prior2-tint);color:#275f8a;}
+  .inset-tag.instant::before{background:var(--pin-instant);}
+  .inset-tag.prior2::before{background:var(--pin-prior);}
+  .inset-title{font-family:var(--serif);font-weight:700;font-size:1.75rem;line-height:1.1;margin-bottom:14px;padding-right:26px;}
+  .inset-details dt{font-weight:500;font-size:.82rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--rule);}
+  .inset-details dd{font-size:1.02rem;line-height:1.5;margin:3px 0 14px;}
+  .inset-note{font-style:italic;font-size:.76rem;color:var(--muted);margin-top:14px;text-align:center;}
 </style>
 </head>
 <body>
@@ -154,66 +174,77 @@
     </g>
 
     <!-- clickable site dots -->
-    <g class="site-dot instant" onclick="flashRing('cervical-instant')">
+    <g class="site-dot instant" onclick="openInset('cervical-instant')">
       <circle cx="985" cy="398" r="14" fill="transparent"/>
       <circle id="ring-cervical-instant" class="ring" cx="985" cy="398" r="10"/>
       <circle id="dot-cervical-instant" class="marker" cx="985" cy="398" r="9.6"/>
     </g>
-    <g class="site-dot instant" onclick="flashRing('shoulder-right')">
+    <g class="site-dot instant" onclick="openInset('shoulder-right')">
       <circle cx="897" cy="452" r="20" fill="transparent"/>
       <circle id="ring-shoulder-right" class="ring" cx="897" cy="452" r="10"/>
       <circle id="dot-shoulder-right" class="marker" cx="897" cy="452" r="9.6"/>
     </g>
-    <g class="site-dot instant" onclick="flashRing('elbow-right')">
+    <g class="site-dot instant" onclick="openInset('elbow-right')">
       <circle cx="870" cy="574" r="20" fill="transparent"/>
       <circle id="ring-elbow-right" class="ring" cx="870" cy="574" r="10"/>
       <circle id="dot-elbow-right" class="marker" cx="870" cy="574" r="9.6"/>
     </g>
-    <g class="site-dot instant" onclick="flashRing('lumbar-instant')">
+    <g class="site-dot instant" onclick="openInset('lumbar-instant')">
       <circle cx="1000" cy="584" r="20" fill="transparent"/>
       <circle id="ring-lumbar-instant" class="ring" cx="1000" cy="584" r="10"/>
       <circle id="dot-lumbar-instant" class="marker" cx="1000" cy="584" r="9.6"/>
     </g>
-    <g class="site-dot instant" onclick="flashRing('ankle-right')">
+    <g class="site-dot instant" onclick="openInset('ankle-right')">
       <circle cx="932" cy="1005" r="20" fill="transparent"/>
       <circle id="ring-ankle-right" class="ring" cx="932" cy="1005" r="10"/>
       <circle id="dot-ankle-right" class="marker" cx="932" cy="1005" r="9.6"/>
     </g>
-    <g class="site-dot prior2" onclick="flashRing('cervical-prior')">
+    <g class="site-dot prior2" onclick="openInset('cervical-prior')">
       <circle cx="1014" cy="398" r="14" fill="transparent"/>
       <circle id="ring-cervical-prior" class="ring" cx="1014" cy="398" r="10"/>
       <circle id="dot-cervical-prior" class="marker" cx="1014" cy="398" r="9.6"/>
     </g>
-    <g class="site-dot prior2" onclick="flashRing('shoulder-left')">
+    <g class="site-dot prior2" onclick="openInset('shoulder-left')">
       <circle cx="1102" cy="452" r="20" fill="transparent"/>
       <circle id="ring-shoulder-left" class="ring" cx="1102" cy="452" r="10"/>
       <circle id="dot-shoulder-left" class="marker" cx="1102" cy="452" r="9.6"/>
     </g>
-    <g class="site-dot prior2" onclick="flashRing('lumbar-prior')">
+    <g class="site-dot prior2" onclick="openInset('lumbar-prior')">
       <circle cx="1000" cy="634" r="20" fill="transparent"/>
       <circle id="ring-lumbar-prior" class="ring" cx="1000" cy="634" r="10"/>
       <circle id="dot-lumbar-prior" class="marker" cx="1000" cy="634" r="9.6"/>
     </g>
 
     <!-- label cards -->
-    <foreignObject class="instant" x="388" y="291" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="flashRing('cervical-instant')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-cspine"/></svg><div class="lb-title">Cervical Spine</div></div></foreignObject>
+    <foreignObject class="instant" x="388" y="291" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="openInset('cervical-instant')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-cspine"/></svg><div class="lb-title">Cervical Spine</div></div></foreignObject>
     <circle class="pin instant" cx="674" cy="330" r="8"/>
-    <foreignObject class="instant" x="388" y="394" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="flashRing('shoulder-right')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-shoulder"/></svg><div class="lb-title">Right Shoulder</div></div></foreignObject>
+    <foreignObject class="instant" x="388" y="394" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="openInset('shoulder-right')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-shoulder"/></svg><div class="lb-title">Right Shoulder</div></div></foreignObject>
     <circle class="pin instant" cx="674" cy="433" r="8"/>
-    <foreignObject class="instant" x="388" y="498" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="flashRing('elbow-right')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-elbow"/></svg><div class="lb-title">Right Elbow</div></div></foreignObject>
+    <foreignObject class="instant" x="388" y="498" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="openInset('elbow-right')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-elbow"/></svg><div class="lb-title">Right Elbow</div></div></foreignObject>
     <circle class="pin instant" cx="674" cy="537" r="8"/>
-    <foreignObject class="instant" x="388" y="601" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="flashRing('lumbar-instant')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-lspine"/></svg><div class="lb-title">Lumbar Spine</div></div></foreignObject>
+    <foreignObject class="instant" x="388" y="601" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="openInset('lumbar-instant')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-lspine"/></svg><div class="lb-title">Lumbar Spine</div></div></foreignObject>
     <circle class="pin instant" cx="674" cy="640" r="8"/>
-    <foreignObject class="instant" x="388" y="934" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="flashRing('ankle-right')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-foot"/></svg><div class="lb-title">Right Ankle</div></div></foreignObject>
+    <foreignObject class="instant" x="388" y="934" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box instant" onclick="openInset('ankle-right')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-foot"/></svg><div class="lb-title">Right Ankle</div></div></foreignObject>
     <circle class="pin instant" cx="674" cy="973" r="8"/>
-    <foreignObject class="prior2" x="1325" y="291" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box prior2" onclick="flashRing('cervical-prior')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-cspine"/></svg><div class="lb-title">Cervical Spine</div></div></foreignObject>
+    <foreignObject class="prior2" x="1325" y="291" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box prior2" onclick="openInset('cervical-prior')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-cspine"/></svg><div class="lb-title">Cervical Spine</div></div></foreignObject>
     <circle class="pin prior2" cx="1325" cy="330" r="8"/>
-    <foreignObject class="prior2" x="1325" y="394" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box prior2" onclick="flashRing('shoulder-left')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-shoulder"/></svg><div class="lb-title">Left Shoulder</div></div></foreignObject>
+    <foreignObject class="prior2" x="1325" y="394" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box prior2" onclick="openInset('shoulder-left')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-shoulder"/></svg><div class="lb-title">Left Shoulder</div></div></foreignObject>
     <circle class="pin prior2" cx="1325" cy="433" r="8"/>
-    <foreignObject class="prior2" x="1325" y="595" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box prior2" onclick="flashRing('lumbar-prior')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-lspine"/></svg><div class="lb-title">Lumbar Spine</div></div></foreignObject>
+    <foreignObject class="prior2" x="1325" y="595" width="286" height="78"><div xmlns="http://www.w3.org/1999/xhtml" class="label-box prior2" onclick="openInset('lumbar-prior')"><svg class="lb-icon" viewBox="0 0 72 72"><use href="#icon-lspine"/></svg><div class="lb-title">Lumbar Spine</div></div></foreignObject>
     <circle class="pin prior2" cx="1325" cy="634" r="8"/>
 
   </svg>
+  </div>
+</div>
+
+<!-- ======================= MAGNIFIED INSET MODAL ======================= -->
+<div id="inset-backdrop" class="inset-backdrop" onclick="closeInset()">
+  <div class="inset-panel" onclick="event.stopPropagation()">
+    <button class="inset-close" onclick="closeInset()" aria-label="Close">&times;</button>
+    <span id="inset-tag" class="inset-tag"></span>
+    <div id="inset-title" class="inset-title"></div>
+    <dl id="inset-details" class="inset-details"></dl>
+    <div class="inset-note">Fictional case and records, for demonstration only.</div>
   </div>
 </div>
 
@@ -235,6 +266,126 @@ function setFilter(mode){
   document.getElementById('filter-prior').classList.toggle('active', mode === 'prior');
 }
 
+/* ===== popups ===== */
+
+const INSETS = {
+
+  'cervical-instant': {
+    accident: 'instant',
+    tag: '2186 hovercar crash',
+    title: 'Cervical Spine — C2 through C6',
+    rows: [
+      ['MRI · 10/09/2186', 'Bulging discs at C2-3, C3-4, C4-5 and C5-6, narrowing the nerve openings.'],
+      ['Surgery · 12/11/2186', 'Discectomy and annuloplasty at C5-6.'],
+      ['Compared with 2179', '<b>New at C2-3 and C5-6</b>, which were normal in 2179. C3-4 was already bulging. C4-5 is bulging again after its 2179 surgery.'],
+    ]
+  },
+
+  'cervical-prior': {
+    accident: 'prior2',
+    tag: '2179 moon rover collision',
+    title: 'Cervical Spine — C2 through C6',
+    rows: [
+      ['MRI · 05/14/2179', 'Bulging discs at C3-4 and C4-5, narrowing the nerve openings. C2-3 and C5-6 were normal.'],
+      ['Surgery · 08/02/2179', 'Discectomy at C4-5. C3-4 was not operated on.'],
+      ['Compared with 2186', 'The 2186 MRI shows bulges at <b>two more levels</b>, C2-3 and C5-6.'],
+    ]
+  },
+
+  'shoulder-right': {
+    accident: 'instant',
+    tag: '2186 hovercar crash',
+    title: 'Right Shoulder',
+    rows: [
+      ['MRI · 10/09/2186', 'Impingement, a partial labral tear and AC joint narrowing.'],
+      ['Treatment · 11/20/2186', 'Tenotomy and PRP injection.'],
+      ['Compared with 2179', '<b>New injury.</b> No right shoulder injury was recorded in 2179.'],
+    ]
+  },
+
+  'shoulder-left': {
+    accident: 'prior2',
+    tag: '2179 moon rover collision',
+    title: 'Left Shoulder',
+    rows: [
+      ['MRI · 05/21/2179', 'Rotator cuff intact. The MRI was read as inconclusive given the trauma history.'],
+      ['Treatment · 07/10/2179', 'Tenotomy and PRP injection.'],
+      ['Compared with 2186', 'No new left shoulder injury was recorded after the 2186 crash.'],
+    ]
+  },
+
+  'elbow-right': {
+    accident: 'instant',
+    tag: '2186 hovercar crash',
+    title: 'Right Elbow',
+    rows: [
+      ['MRI · 10/16/2186', 'Partial tear where the muscle meets the tendon, about 5 cm long.'],
+      ['Treatment · 11/20/2186', 'Common extensor and radial collateral ligament tenotomy.'],
+      ['Compared with 2179', '<b>New injury.</b> No right elbow injury was recorded in 2179.'],
+    ]
+  },
+
+  'lumbar-instant': {
+    accident: 'instant',
+    tag: '2186 hovercar crash',
+    title: 'Lumbar Spine — L3 through S1',
+    rows: [
+      ['MRI · 10/09/2186', 'Bulging discs at L3-4 and L4-5, narrowing the nerve openings on both sides. No new bulge at L5-S1.'],
+      ['Surgery · 01/22/2187', 'Discectomy at L3-4 and L4-5.'],
+      ['Compared with 2179', '<b>New at L3-4</b>, which was normal in 2179. L4-5 is bulging again after its 2179 surgery.'],
+    ]
+  },
+
+  'lumbar-prior': {
+    accident: 'prior2',
+    tag: '2179 moon rover collision',
+    title: 'Lumbar Spine — L3 through S1',
+    rows: [
+      ['MRI · 05/14/2179', 'Bulging discs at L4-5 and L5-S1, narrowing the nerve openings on both sides. L3-4 was normal.'],
+      ['Surgery · 09/18/2179', 'Discectomy at L4-5 and L5-S1.'],
+      ['Compared with 2186', 'The 2186 MRI shows a <b>new bulge at L3-4</b>.'],
+    ]
+  },
+
+  'ankle-right': {
+    accident: 'instant',
+    tag: '2186 hovercar crash',
+    title: 'Right Ankle',
+    rows: [
+      ['MRI · 10/16/2186', 'Peroneal ligament tear, deltoid ligament sprain and fluid in the joint.'],
+      ['Treatment', 'No surgery so far.'],
+      ['Compared with 2179', '<b>New injury.</b> No right ankle injury was recorded in 2179.'],
+    ]
+  },
+
+};
+
+// Pause after a click so the marker pulses first, then the popup eases in.
+const OPEN_DELAY_MS = 150;
+let openTimer = null;
+
+function openInset(site){
+  const data = INSETS[site];
+  if(!data) return;
+  clearTimeout(openTimer);
+  flashRing(site);
+  openTimer = setTimeout(() => showInset(data), OPEN_DELAY_MS);
+}
+
+function showInset(data){
+  const tagEl = document.getElementById('inset-tag');
+  tagEl.textContent = data.tag;
+  tagEl.className = 'inset-tag ' + data.accident;
+  document.getElementById('inset-title').textContent = data.title;
+  document.getElementById('inset-details').innerHTML = data.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  document.getElementById('inset-backdrop').classList.add('show');
+  document.querySelector('.inset-panel').scrollTop = 0;
+}
+
+function closeInset(){
+  clearTimeout(openTimer);
+  document.getElementById('inset-backdrop').classList.remove('show');
+}
 </script>
 
 </body>
