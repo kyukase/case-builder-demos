@@ -4,7 +4,9 @@ No installation or coding is needed. Click a screenshot or launch link to open a
 
 ## Traffic Scene Builder
 
-An interactive traffic-scene diagram for illustrating vehicle and pedestrian positions. Drag objects to reposition them, rotate a selected object with its handle, and see the impact point when vehicles make contact. Use **Start over** to reset the scene.
+Designed as a visual aid for accident-intake conversations, this scene builder helps a client show where vehicles and pedestrians were, how they were oriented, and where contact occurred. Drag and rotate the objects to illustrate the sequence—including the point of impact—when describing it in words is difficult, such as across a language barrier. The diagram can support, but does not replace, the client's account or a qualified interpreter.
+
+**Demo limitation:** This public page is for demonstration only and is not licensed for use in client matters. Positions and distances are approximate.
 
 [![Traffic Scene Builder demo screenshot](screenshots/traffic-scene-builder.png)](https://kyukase.github.io/case-builder-demos/scene_builder_demo.html)
 
